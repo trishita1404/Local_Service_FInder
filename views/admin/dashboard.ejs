@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #343a40;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+      width: calc(100% - 220px);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    /* Dashboard cards */
+    .dashboard-cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      flex: 1;
+      min-width: 180px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .card p {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    /* Pie chart container */
+    .chart-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>SERVPRO</h2>
+    <a href="/admin/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+    <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>">Users</a>
+    <a href="/admin/services" class="<%= active === 'services' ? 'active' : '' %>">Services</a>
+    <a href="/admin/bookings" class="<%= active === 'bookings' ? 'active' : '' %>">Bookings</a>
+    <a href="/admin/chat" class="<%= active === 'chat' ? 'active' : '' %>">Chat</a>
+    <a href="/admin/logout">Logout</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <h1>Dashboard</h1>
+
+    <!-- Cards -->
+    <div class="dashboard-cards">
+      <div class="card" style="border-top: 5px solid #007bff;">
+        <h3>Total Users</h3>
+        <p><%= users.length %></p>
+      </div>
+      <div class="card" style="border-top: 5px solid #28a745;">
+        <h3>Total Services</h3>
+        <p><%= services.length %></p>
+      </div>
+      <div class="card" style="border-top: 5px solid #ffc107;">
+        <h3>Total Bookings</h3>
+        <p><%= bookings.length %></p>
+      </div>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="chart-container">
+      <canvas id="dashboardChart" width="400" height="400"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('dashboardChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Users', 'Services', 'Bookings'],
+        datasets: [{
+          label: 'Count',
+          data: [<%= users.length %>, <%= services.length %>, <%= bookings.length %>],
+          backgroundColor: ['#007bff', '#28a745', '#ffc107'],
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          title: {
+            display: true,
+            text: 'Platform Data Overview'
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
+

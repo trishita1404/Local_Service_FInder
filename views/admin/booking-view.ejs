@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Booking - Admin</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #343a40;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .row {
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      margin-top: 20px;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .btn-back {
+      background: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>SERVPRO</h2>
+  <a href="/admin/dashboard">Dashboard</a>
+  <a href="/admin/users">Users</a>
+  <a href="/admin/services">Services</a>
+  <a href="/admin/bookings" class="active">Bookings</a>
+  <a href="/admin/chat">Chat</a>
+  <a href="/admin/logout">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Booking Details</h1>
+
+  <div class="card">
+    <div class="row"><span class="label">Customer Name:</span> <%= booking.customerName %></div>
+    <div class="row"><span class="label">Email:</span> <%= booking.customerEmail || "N/A" %></div>
+    <div class="row"><span class="label">Phone:</span> <%= booking.customerPhone || "N/A" %></div>
+
+    <div class="row"><span class="label">Service:</span> <%= service ? service.name : "Unknown" %></div>
+
+    <div class="row"><span class="label">Scheduled Date:</span> <%= booking.scheduledDate %></div>
+    <div class="row"><span class="label">Time:</span> <%= booking.scheduledTime %></div>
+
+    <div class="row"><span class="label">Payment Method:</span> <%= booking.paymentMethod %></div>
+    <div class="row"><span class="label">Status:</span> <%= booking.status %></div>
+
+    <a href="/admin/bookings" class="btn btn-back">Back to Bookings</a>
+  </div>
+
+</div>
+
+</body>
+</html>
+

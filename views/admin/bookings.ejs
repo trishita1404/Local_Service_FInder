@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Bookings</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial,sans-serif;
+      background: #f4f4f4;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #343a40;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    .btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #fff;
+      margin-right: 5px;
+    }
+
+    .btn-view { background: #007bff; }
+    .btn-cancel { background: #ffc107; color: #000; }
+    .btn-cancel.disabled { background: #ccc; cursor: not-allowed; color: #666; }
+    .btn-delete { background: #dc3545; }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>SERVPRO</h2>
+  <a href="/admin/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+  <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>">Users</a>
+  <a href="/admin/services" class="<%= active === 'services' ? 'active' : '' %>">Services</a>
+  <a href="/admin/bookings" class="<%= active === 'bookings' ? 'active' : '' %>">Bookings</a>
+  <a href="/admin/chat" class="<%= active === 'chat' ? 'active' : '' %>">Chat</a>
+  <a href="/admin/logout">Logout</a>
+</div>
+
+<div class="main">
+  <h1>Bookings</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Customer Name</th>
+        <th>Service</th>
+        <th>Scheduled Date</th>
+        <th>Scheduled Time</th>
+        <th>Payment Method</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% bookings.forEach(booking => { %>
+        <tr>
+
+          <!-- Customer Name -->
+          <td><%= booking.customerName || "Unknown" %></td>
+
+          <!-- Service Name -->
+          <td>
+            <%= services.find(s => s.serviceId === booking.providerServiceId)?.name || "N/A" %>
+          </td>
+
+          <td><%= booking.scheduledDate %></td>
+          <td><%= booking.scheduledTime %></td>
+          <td><%= booking.paymentMethod %></td>
+          <td><%= booking.status %></td>
+
+          <td>
+            <!-- FIXED VIEW URL -->
+            <a href="/admin/bookings/view/<%= booking._id %>" class="btn btn-view">View</a>
+
+            <!-- CANCEL BUTTON -->
+            <% if (booking.status === "cancelled") { %>
+              <span class="btn btn-cancel disabled">Cancelled</span>
+            <% } else { %>
+              <a href="/admin/bookings/cancel/<%= booking._id %>" class="btn btn-cancel">Cancel</a>
+            <% } %>
+
+            <!-- FIXED DELETE URL -->
+            <a href="/admin/bookings/delete/<%= booking._id %>" class="btn btn-delete">Delete</a>
+          </td>
+
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP</title>
+
+  <style>
+    :root {
+  --primary: #1b4b66;
+  --secondary: #3aafa9;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --error: #e63946;
+  --text-dark: #1e293b;
+  --text-light: #6b7280;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 16px;
+  width: 400px;
+  box-shadow: 0 10px 25px var(--shadow);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  text-align: left;
+}
+
+input {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  outline: none;
+  background-color: #f9fafb;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: var(--secondary);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(58, 175, 169, 0.15);
+}
+
+button {
+  background-color: var(--secondary);
+  color: var(--white);
+  border: none;
+  padding: 0.95rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background-color: #2d9f99;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(58, 175, 169, 0.3);
+}
+
+.error {
+  color: var(--error);
+  background-color: #fdecea;
+  padding: 0.7rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.link {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.link a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link a:hover {
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Verify Your Account</h2>
+    <p>Enter the 6-digit OTP sent to your registered email address.</p>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <form action="/user/verify-otp" method="POST">
+      <div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+
+      <div>
+        <label for="otp">OTP Code</label>
+        <input type="text" id="otp" name="otp" placeholder="6-digit OTP" maxlength="6" required />
+      </div>
+
+      <button type="submit">Verify OTP</button>
+    </form>
+
+    <div class="link">
+      Didn't receive an OTP? <a href="/user/register">Try registering again</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View User</title>
+  <style>
+    body { margin: 0; font-family: Arial; background: #f4f4f4; display:flex; }
+    .sidebar { width: 220px; background: #343a40; height: 100vh; padding-top: 20px; position: fixed; }
+    .sidebar a { display: block; color: #fff; padding: 15px 20px; text-decoration: none; font-weight: bold; }
+    .sidebar a.active, .sidebar a:hover { background: #007bff; }
+    .main { margin-left: 220px; padding: 20px; width: calc(100% - 220px); }
+    h1 { margin-bottom: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .card p { margin: 10px 0; }
+    .back-btn { margin-top: 20px; padding: 8px 15px; background: #007bff; color: #fff; text-decoration: none; border-radius: 4px; display:inline-block; }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <a href="/admin/dashboard">Dashboard</a>
+  <a href="/admin/users" class="active">Users</a>
+  <a href="/admin/services">Services</a>
+  <a href="/admin/bookings">Bookings</a>
+  <a href="/admin/logout">Logout</a>
+</div>
+
+<div class="main">
+  <h1>View User</h1>
+  <div class="card">
+    <p><strong>Name:</strong> <%= user.name %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Contact:</strong> <%= user.contact || 'N/A' %></p>
+    <p><strong>Address:</strong> <%= user.address || 'N/A' %></p>
+    <p><strong>Role:</strong> <%= user.role %></p>
+    <p><strong>Verified:</strong> <%= user.isVerified ? 'Yes' : 'No' %></p>
+    <a href="/admin/users" class="back-btn">Back to Users</a>
+  </div>
+</div>
+</body>
+</html>

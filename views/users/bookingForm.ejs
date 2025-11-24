@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Form | SERVPRO</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 500;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .book-btn {
+      width: 100%;
+      background: #2f72ff;
+      color: white;
+      padding: 12px;
+      border: none;
+      margin-top: 18px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h2>Book <%= service.name %> – <%= subService.titel %></h2>
+
+    <form action="/booking/create" method="POST">
+
+      <input type="hidden" name="providerServiceId" value="<%= service._id %>">
+      <input type="hidden" name="selectedServices" value="<%= subService.titel %>">
+      <input type="hidden" name="totalAmount" value="<%= subService.price %>">
+
+      <label>Your Name</label>
+      <input type="text" name="customerName" required>
+
+      <label>Email</label>
+      <input type="email" name="customerEmail">
+
+      <label>Phone</label>
+      <input type="text" name="customerPhone">
+
+      <label>Select Date</label>
+      <input type="date" name="scheduledDate" required>
+
+      <label>Select Time</label>
+      <input type="time" name="scheduledTime" required>
+
+      <label>Payment Method</label>
+      <select name="paymentMethod" required>
+        <option value="online">Online Payment</option>
+        <option value="cod">Cash on Delivery</option>
+      </select>
+
+      <button type="submit" class="book-btn">Continue to Payment</button>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

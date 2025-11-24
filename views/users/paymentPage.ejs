@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Complete Payment | SERVPRO</title>
+  <style>
+    body { font-family: "Poppins", sans-serif; background:#f5f7fa; padding:40px; display:flex; flex-direction:column; align-items:center; }
+    h1 { color:#2f72ff; margin-bottom:6px; }
+    .meta { margin-bottom:18px; }
+    .payment-box { width:420px; background:#fff; padding:22px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+    .option { margin-bottom:12px; font-weight:600; }
+    .hidden { display:none; }
+    input[type="text"], input[type="password"] { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; font-size:15px; }
+    .btn-pay { background:#2f72ff; color:#fff; border:none; width:100%; padding:12px; border-radius:8px; font-size:16px; cursor:pointer; }
+    .btn-pay:hover { background:#1c54dd; }
+    .qr-img { display:block; margin:12px auto; width:200px; height:200px; }
+  </style>
+</head>
+<body>
+
+  <h1>Complete Your Payment</h1>
+
+  <div class="meta">
+    <div>Booking for: <strong><%= booking.selectedServices && booking.selectedServices.length ? booking.selectedServices.join(", ") : "N/A" %></strong></div>
+    <div>Total Amount: <strong>₹ <%= booking.totalAmount || 0 %></strong></div>
+  </div>
+
+  <div class="payment-box">
+
+    <div class="option">
+      <label><input type="radio" name="paymentType" value="card" checked onchange="show('card')"> Pay Using Card</label>
+      &nbsp;&nbsp;
+      <label><input type="radio" name="paymentType" value="qr" onchange="show('qr')"> Pay Using QR</label>
+    </div>
+
+    <!-- CARD FORM: submits to /booking/confirm/:id -->
+    <form id="cardForm" action="/booking/confirm/<%= booking._id %>" method="POST">
+      <input type="hidden" name="paymentMethod" value="card">
+      <!-- optional: send fake card fields so backend receives something -->
+      <input name="cardNumber" type="text" placeholder="Card Number (fake)" required>
+      <input name="expiry" type="text" placeholder="MM/YY" required>
+      <input name="cvv" type="password" placeholder="CVV" required>
+      <button type="submit" class="btn-pay">Pay Now</button>
+    </form>
+
+    <!-- QR FORM: submits to same endpoint -->
+    <form id="qrForm" class="hidden" action="/booking/confirm/<%= booking._id %>" method="POST">
+      <input type="hidden" name="paymentMethod" value="qr">
+      <p style="text-align:center; margin:8px 0;">Scan this QR with any scanner to pay (fake)</p>
+      <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SERVPRO_FAKE_PAYMENT" alt="qr">
+      <div style="margin-top:8px;">
+        <button type="submit" class="btn-pay">I Have Paid</button>
+      </div>
+    </form>
+
+  </div>
+
+  <script>
+    function show(type) {
+      document.getElementById('cardForm').classList.toggle('hidden', type !== 'card');
+      document.getElementById('qrForm').classList.toggle('hidden', type !== 'qr');
+    }
+    // Default ensure card visible
+    show('card');
+  </script>
+</body>
+</html>

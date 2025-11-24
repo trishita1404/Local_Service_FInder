@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f4f4f4;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #343a40;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      width: calc(100% - 220px);
+    }
+
+    #chat-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    #user-list {
+      width: 250px;
+      background: white;
+      padding: 10px;
+      height: 500px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+    }
+
+    #admin-chat-box {
+      flex: 1;
+      background: white;
+      padding: 10px;
+      height: 500px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+    }
+
+    .chat-line {
+      margin-bottom: 10px;
+    }
+
+    .chat-line.admin {
+      text-align: right;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>SERVPRO</h2>
+  <a href="/admin/dashboard">Dashboard</a>
+  <a href="/admin/users">Users</a>
+  <a href="/admin/services">Services</a>
+  <a href="/admin/bookings">Bookings</a>
+  <a href="/admin/chat" class="active">Chat</a>
+  <a href="/admin/logout">Logout</a>
+</div>
+
+<div class="main">
+  <h2>Live Chat</h2>
+
+  <div id="chat-container">
+    <ul id="user-list"></ul>
+
+    <div style="display:flex; flex-direction:column; width:100%">
+      <h3>Chat with: <span id="active-user">None</span></h3>
+      
+      <div id="admin-chat-box"></div>
+
+      <div style="margin-top:10px;">
+        <input id="admin-input" type="text" style="padding:10px; width:80%">
+        <button id="admin-send" style="padding:10px;">Send</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/adminChat.js"></script>
+
+</body>
+</html>

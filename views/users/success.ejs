@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Verified Successfully</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1b687d, #0072ff);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 60px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    a {
+      background: #fff;
+      color: #0072ff;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      background: #0f1317;
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <script>
+    //  Automatically redirect to login page after 4 seconds
+    setTimeout(() => {
+      window.location.href = "/user/login";
+    }, 4000);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Congratulations, <%= name %>!</h1>
+    <p>Your email has been verified successfully.</p>
+    <p>You'll be redirected to the login page shortly...</p>
+    <a href="/user/login">Go to Login Now</a>
+  </div>
+</body>
+</html>
+
+

@@ -1,0 +1,32 @@
+<!-- views/error.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Error</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body{background:#fff5f5;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .error-box{background:#fff;padding:36px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.06);text-align:center}
+    h1{color:#d90429;margin-bottom:8px}
+    p{color:#555}
+    small{color:gray;display:block;margin-top:8px}
+    a{display:inline-block;margin-top:16px;text-decoration:none;background:#d90429;color:#fff;padding:10px 18px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="error-box">
+    <h1>Oops! Something went wrong</h1>
+    <p><%= message || "An unexpected error occurred." %></p>
+
+    <% if (typeof error !== 'undefined' && error && error.message) { %>
+      <small><%= error.message %></small>
+    <% } %>
+
+    <br>
+    <a href="/">Go Back Home</a>
+  </div>
+</body>
+</html>
+

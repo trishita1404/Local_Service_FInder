@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background-color: #f4f6f8;
+    }
+
+    /* Sidebar (unchanged from dashboard) */
+    .sidebar {
+      width: 250px;
+      background-color: #1f2937;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+      border-bottom: 1px solid #374151;
+      padding-bottom: 10px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+      display: block;
+    }
+    .sidebar a:hover {
+      background-color: #2563eb;
+    }
+
+    /* Main section */
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #4CAF50;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #43a047;
+    }
+
+    .success { color: green; font-weight: 600; }
+    .error { color: red; font-weight: 600; }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar (Same as Dashboard) -->
+  <div class="sidebar">
+    <h2>LSF User</h2>
+    <a href="/user/dashboard?email=<%= user.email %>">📈 Dashboard</a>
+    <a href="/user/edit-profile?email=<%= user.email %>">👤 Edit Profile</a>
+    <a href="#">📦 My Bookings</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <!-- Main section -->
+  <div class="main">
+    <div class="profile-card">
+      <h2>Edit Profile</h2>
+
+      <% if (success) { %>
+        <p class="success"><%= success %></p>
+      <% } %>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <img src="<%= user.profileImage || '/default-avatar.png' %>" class="profile-pic" alt="Profile Image">
+
+      <form action="/user/edit-profile/<%= user._id %>" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" value="<%= user.name %>" placeholder="Name" required>
+        <input type="text" name="contact" value="<%= user.contact %>" placeholder="Contact" required>
+        <input type="text" name="address" value="<%= user.address %>" placeholder="Address" required>
+        <input type="file" name="profileImage">
+        <button type="submit">Update Profile</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+
+<!-- AJAX -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.querySelector("form");
+  const successMsg = document.querySelector(".success");
+  const errorMsg = document.querySelector(".error");
+  const profileImg = document.querySelector(".profile-pic");
+
+  // Also find the sidebar image if it exists
+  const sidebarImg = document.querySelector(".sidebar .profile-pic");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const action = form.action;
+
+    try {
+      const res = await fetch(action, {
+        method: "POST",
+        body: formData,
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        if (successMsg) successMsg.textContent = data.message;
+        if (errorMsg) errorMsg.textContent = "";
+
+        // Update profile image instantly in main section
+        if (data.user.profileImage) {
+          const newImgUrl = data.user.profileImage + "?t=" + new Date().getTime();
+          profileImg.src = newImgUrl;
+
+          // Also update sidebar image if present
+          if (sidebarImg) {
+            sidebarImg.src = newImgUrl;
+          }
+        }
+      } else {
+        if (errorMsg) errorMsg.textContent = data.message;
+        if (successMsg) successMsg.textContent = "";
+      }
+    } catch (err) {
+      console.error("AJAX Error:", err);
+      if (errorMsg) errorMsg.textContent = "Something went wrong!";
+    }
+  });
+});
+</script>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #1e1e2f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #00bfff;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #ddd;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #00bfff;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .main-header h1 {
+      font-size: 1.8rem;
+      color: #222;
+    }
+
+    .logout-btn {
+      background-color: #00bfff;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #0096c7;
+    }
+
+    /* Dashboard content */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: #00bfff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: auto;
+      color: #777;
+      padding: 15px;
+      border-top: 1px solid #e4e4e4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>LSF User</h2>
+    <a href="/user/dashboard?email=<%= user.email %>">📈 Dashboard</a>
+    <a href="/user/edit-profile?email=<%= user.email %>">👤 Edit Profile</a>
+    <a href="#">📦 My Bookings</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <div class="main">
+    <div class="main-header">
+      <h1>Welcome, <%= user.name %> 👋</h1>
+      <form action="/user/logout" method="POST">
+        <button class="logout-btn">Logout</button>
+      </form>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>👤 Profile Info</h3>
+        <p><strong>Name:</strong> <%= user.name %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Contact:</strong> <%= user.contact || "Not added" %></p>
+        <p><strong>Address:</strong> <%= user.address || "Not added" %></p>
+        <p><strong>Role:</strong> <%= user.role || "User" %></p>
+      </div>
+
+      <div class="card">
+        <h3>🛠️ Quick Actions</h3>
+        <p>• Edit your profile information</p>
+        <p>• Book new services instantly</p>
+        <p>• View past and ongoing bookings</p>
+        <p>• Manage account settings</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; <%= new Date().getFullYear() %> Local Service Finder | All rights reserved</p>
+    </footer>
+  </div>
+
+</body>
+</html>
+
+

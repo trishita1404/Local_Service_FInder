@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      background-color: #f4f7fc;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #1e1e2f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      position: fixed;
+      height: 100vh;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #00bfff;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #ddd;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: block;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background-color: #00bfff;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 250px;
+      flex: 1;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .bookings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .booking-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+
+    .booking-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .booking-card img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+
+    .booking-card .services {
+      margin-bottom: 10px;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pending { background: #f0ad4e; color: white; }
+    .confirmed { background: #0275d8; color: white; }
+    .paid { background: #5cb85c; color: white; }
+    .cancelled { background: #d9534f; color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>LSF User</h2>
+    <a href="/user/dashboard?email=<%= user.email %>">📈 Dashboard</a>
+    <a href="/user/edit-profile?email=<%= user.email %>">👤 Edit Profile</a>
+    <a href="/user/my-bookings">📦 My Bookings</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <h1>My Bookings</h1>
+
+    <% if (bookings.length === 0) { %>
+      <p>You have no bookings yet.</p>
+    <% } else { %>
+      <div class="bookings-grid">
+        <% bookings.forEach(booking => { %>
+          <div class="booking-card">
+            <div class="services">
+              <% if (booking.servicesDetails && booking.servicesDetails.length > 0) { %>
+                <% booking.servicesDetails.forEach(s => { %>
+                  <img src="<%= s.image %>" alt="<%= s.name %>">
+                  <span><%= s.name %></span><br>
+                <% }) %>
+              <% } else { %>
+                <span>N/A</span>
+              <% } %>
+            </div>
+            <p><strong>Date:</strong> <%= booking.scheduledDate %></p>
+            <p><strong>Time:</strong> <%= booking.scheduledTime %></p>
+            <p><strong>Status:</strong> 
+              <span class="status <%= booking.status %>"><%= booking.status %></span>
+            </p>
+            <p><strong>Total:</strong> ₹<%= booking.totalAmount %></p>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>

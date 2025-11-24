@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Sub-Service</title>
+  <style>
+    body { font-family: Arial; background: #f3f3f3; margin:0; }
+    .container { width: 50%; margin: 40px auto; background: #fff; padding:25px; border-radius:10px; }
+    label { font-weight:bold; }
+    input, textarea { width:100%; padding:8px; margin:5px 0 15px 0; border-radius:5px; border:1px solid #ccc; }
+    .btn { padding:10px 15px; border:none; border-radius:5px; cursor:pointer; color:#fff; }
+    .btn-submit { background:#28a745; }
+    .btn-back { background:#6c757d; text-decoration:none; display:inline-block; padding:10px 15px; margin-left:10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Edit Sub-Service — <%= service.name %></h2>
+
+  <form action="/admin/services/<%= service._id %>/subservices/edit/<%= subService._id %>" method="POST">
+    <label>Sub-Service Name</label>
+    <input type="text" name="name" value="<%= subService.title %>" required>
+
+    <label>Description</label>
+    <textarea name="description" required><%= subService.description %></textarea>
+
+    <label>Price (₹)</label>
+    <input type="number" name="price" value="<%= subService.price %>" required>
+
+    <button class="btn btn-submit">Update Sub-Service</button>
+    <a href="/admin/services/<%= service._id %>/subservices" class="btn-back">Back</a>
+  </form>
+</div>
+
+</body>
+</html>
+

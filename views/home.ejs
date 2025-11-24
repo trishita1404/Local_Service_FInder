@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,
+initial-scale=1.0" />
+  <title>Home | SERVPRO</title>
+  <link rel="stylesheet" href="/css/style.css">
+    <style>
+    .flash-success {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: center;
+    }
+    .flash-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border: 1px solid #f5c6cb;
+      border-radius: 5px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+ 
+    <%- include('partials/navbar', { page: 'home' })
+%>
+
+    <% if (success_msg && success_msg.length > 0) { %>
+    <div class="flash-success"><%= success_msg %></div>
+  <% } %>
+  <% if (error_msg && error_msg.length > 0) { %>
+    <div class="flash-error"><%= error_msg %></div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="flash-error"><%= error %></div>
+  <% } %>
+   
+    <section class="hero">
+    <h1>Welcome to SERVPRO</h1>
+    <p>Your trusted partner for expert home
+and office services.</p>
+    <a href="/services" class="hero-btn">Explore
+Our Services</a>
+  </section>
+ 
+    <section class="highlights">
+    <div class="highlight">
+      <h3>Professional Team</h3>
+      <p>Trained experts ensuring
+quality and reliability.</p>
+    </div>
+    <div class="highlight">
+      <h3>Affordable Prices</h3>
+      <p>High-quality services at rates
+that suit your budget.</p>
+    </div>
+    <div class="highlight">
+      <h3>Quick Support</h3>
+      <p>We’re here for you 24/7 with
+dedicated customer support.</p>
+    </div>
+  </section>
+ 
+    <%- include('partials/footer') %>
+    <%- include('partials/chatbot') %>
+
+ 
+</body>
+</html>
+

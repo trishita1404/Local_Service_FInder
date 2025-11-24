@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= service.name %> | SERVPRO</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fa;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .title h1 {
+      font-size: 42px;
+      font-weight: 600;
+    }
+
+    .main-image {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* SUB-SERVICE GRID */
+    .subservice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .sub-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .sub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0px 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .sub-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .sub-card p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 50px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2f72ff;
+      margin-top: 10px;
+    }
+
+    .book-btn {
+      display: inline-block;
+      background: #2f72ff;
+      color: white;
+      padding: 10px 18px;
+      margin-top: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .book-btn:hover {
+      background: #1c54dd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="title">
+      <h1><%= service.name %></h1>
+      <p>Choose from our available <%= service.name %> services.</p>
+    </div>
+
+    <img class="main-image" 
+         src="<%= service.image || '/default-service.png' %>" alt="<%= service.name %>" />
+
+    <h2>Available Services</h2>
+
+    <% if (service.subServices.length > 0) { %>
+
+      <div class="subservice-grid">
+        <% service.subServices.forEach(sub => { %>
+
+          <div class="sub-card">
+            <h3><%= sub.titel %></h3>
+
+            <p><%= sub.description || "No description available." %></p>
+
+            <div class="price">₹ <%= sub.price %></div>
+
+             <form action="/booking/create" method="POST">
+    <input type="hidden" name="providerServiceId" value="<%= service._id %>">
+    <input type="hidden" name="selectedServices" value="<%= sub.titel %>">
+    <input type="hidden" name="totalAmount" value="<%= sub.price %>">
+   <a href="/booking/form/<%= service._id %>/<%= sub._id %>" class="book-btn">
+  Book Now
+</a>
+</form>
+
+          </div>
+
+        <% }) %>
+      </div>
+
+    <% } else { %>
+
+      <p>No sub-services available.</p>
+
+    <% } %>
+
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/js/bookingModal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | SERVPRO</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <%- include('partials/navbar', { page: 'services' }) %>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="section-title">Our <span>Services</span></h1>
+      <p class="section-description">
+        Select services you want and book them easily with SERVPRO.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services Cards -->
+  <section class="services-section">
+    <div class="container services-container">
+      <% services.forEach(service => { %>
+        <div class="service-card">
+          <img src="<%= service.image || '/default-service.png' %>" alt="<%= service.name %>">
+          <h3><%= service.name %></h3>
+          <p><%= service.description %></p>
+
+          <!-- View button -->
+          <a href="/services/<%= service._id %>" class="view-btn">View</a>
+
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <%- include('partials/footer') %>
+  <%- include('partials/chatbot') %>
+
+</body>
+</html>

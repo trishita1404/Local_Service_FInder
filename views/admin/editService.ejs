@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Service</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f7f7f7;
+      margin: 0;
+    }
+
+
+ /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #343a40;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff;
+    }
+
+
+
+    .container {
+      width: 60%;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .btn-add {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .btn-submit {
+      background: #28a745;
+      color: #fff;
+    }
+
+    .sub-service {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .sub-service input,
+    .sub-service textarea {
+      flex: 1;
+    }
+
+    .btn-remove {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>SERVPRO</h2>
+    <a href="/admin/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+    <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>">Users</a>
+    <a href="/admin/services" class="<%= active === 'services' ? 'active' : '' %>">Services</a>
+    <a href="/admin/bookings" class="<%= active === 'bookings' ? 'active' : '' %>">Bookings</a>
+    <a href="/admin/chat" class="<%= active === 'chat' ? 'active' : '' %>">Chat</a>
+    <a href="/admin/logout">Logout</a>
+  </div>
+
+  <div class="container">
+    <h2>Edit Service</h2>
+
+    <form action="/admin/services/<%= service._id %>/edit" method="POST" enctype="multipart/form-data">
+      <label>Service Name</label>
+      <input type="text" name="name" value="<%= service.name %>" required>
+
+      <label>Description</label>
+      <textarea name="description" rows="3" required><%= service.description %></textarea>
+
+      <label>Image</label>
+      <input type="file" name="image">
+      <% if(service.image){ %>
+        <img src="<%= service.image %>" width="100" style="margin-bottom:10px;">
+        <% } %>
+
+          <h3>Sub-Services</h3>
+          <div id="subServicesContainer">
+            <% service.subServices.forEach((sub, index)=> { %>
+              <div class="sub-service">
+                <input type="hidden" name="subServiceIds[]" value="<%= sub._id %>">
+                <!-- <input type="text" name="subServiceTitles[]" value="<%= sub.title %>" placeholder="Sub-Service Name"
+                  required> -->
+                <textarea name="subServiceDescriptions[]" placeholder="Description"><%= sub.description %></textarea>
+                <input type="number" name="subServicePrices[]" value="<%= sub.price %>" placeholder="Price" required>
+                <!-- <button type="button" class="btn-remove">Remove</button> -->
+              </div>
+              <% }) %>
+          </div>
+
+          <!-- <button type="button" id="addSubServiceBtn" class="btn btn-add">+ Add Sub-Service</button>
+          <br> -->
+          <button type="submit" class="btn btn-submit">Update Service</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const addBtn = document.getElementById('addSubServiceBtn');
+      const container = document.getElementById('subServicesContainer');
+
+      addBtn.addEventListener('click', () => {
+        const div = document.createElement('div');
+        div.className = 'sub-service';
+        div.innerHTML = `
+      <input type="text" name="subServiceTitles[]" placeholder="Sub-Service Name" required>
+      <textarea name="subServiceDescriptions[]" placeholder="Description"></textarea>
+      <input type="number" name="subServicePrices[]" placeholder="Price" required>
+      <button type="button" class="btn-remove">Remove</button>
+    `;
+        container.appendChild(div);
+
+        div.querySelector('.btn-remove').addEventListener('click', () => {
+          container.removeChild(div);
+        });
+      });
+
+      document.querySelectorAll('.btn-remove').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.target.parentElement.remove();
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>

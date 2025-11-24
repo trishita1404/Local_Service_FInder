@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f4f6f9; display:flex; }
+    .sidebar { width:220px; background:#343a40; color:#fff; height:100vh; position:fixed; display:flex; flex-direction:column; }
+    .sidebar h2 { text-align:center; margin:20px 0; font-size:20px; }
+    .sidebar a { padding:15px 20px; text-decoration:none; color:#fff; display:block; transition:background 0.2s; }
+    .sidebar a:hover, .sidebar a.active { background:#007bff; }
+    .main { margin-left:220px; padding:20px; flex:1; }
+    .container { background:#fff; padding:20px; border-radius:8px; max-width:500px; margin:auto; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    h1 { text-align:center; margin-bottom:20px; }
+    input, select, button { width:100%; padding:10px; margin:10px 0; box-sizing:border-box; }
+    button { background:#007bff; color:#fff; border:none; border-radius:5px; cursor:pointer; transition:background 0.2s; }
+    button:hover { background:#0056b3; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/users" class="active">Users</a>
+    <a href="/admin/services">Services</a>
+    <a href="/admin/bookings">Bookings</a>
+    <a href="/admin/logout">Logout</a>
+  </div>
+
+  <div class="main">
+    <h1>Edit User</h1>
+    <div class="container">
+      <form action="/admin/user/edit/<%= user._id %>" method="POST">
+        <label>Name</label>
+        <input type="text" name="name" value="<%= user.name %>" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="<%= user.email %>" required>
+
+        <label>Contact</label>
+        <input type="text" name="contact" value="<%= user.contact || '' %>">
+
+        <label>Address</label>
+        <input type="text" name="address" value="<%= user.address || '' %>">
+
+        <label>Role</label>
+        <input type="text" name="role" value="<%= user.role %>" required>
+
+        <label>Verified</label>
+        <select name="isVerified">
+          <option value="true" <%= user.isVerified ? 'selected' : '' %>>Yes</option>
+          <option value="false" <%= !user.isVerified ? 'selected' : '' %>>No</option>
+        </select>
+
+        <button type="submit">Update User</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
