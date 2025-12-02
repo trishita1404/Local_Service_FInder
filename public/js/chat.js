@@ -20,6 +20,17 @@ document.addEventListener("DOMContentLoaded", () => {
     chatWindow.style.flexDirection = "column"; // ensure proper layout
   });
 
+  // Close chat window if clicking outside
+  document.addEventListener("click", (e) => {
+    if (
+      chatWindow.style.display === "flex" &&
+      !chatWindow.contains(e.target) &&
+      e.target !== chatBtn
+    ) {
+      chatWindow.style.display = "none";
+    }
+  });
+
   // Send message on button click or Enter
   sendBtn.addEventListener("click", sendMessage);
   chatInput.addEventListener("keypress", (e) => {

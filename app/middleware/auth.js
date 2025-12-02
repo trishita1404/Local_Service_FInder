@@ -1,25 +1,29 @@
-// middleware/auth.js
+const jwt = require("jsonwebtoken");
 const User = require("../model/User");
 
 const authMiddleware = async (req, res, next) => {
   try {
-    // Example: Using session
-    if (req.session && req.session.userId) {
-      const user = await User.findById(req.session.userId);
-      if (!user) {
-        return res.redirect("/user/login");
-      }
-      req.user = user; // attach user to request
-      return next();
+    const token = req.cookies.accessToken;
+    console.log(token)
+
+    if (!token) {
+      return res.redirect("/user/login");
     }
 
-    // Example: Using JWT from cookie
-    // const token = req.cookies.accessToken;
-    // if (token) { ...verify token, get user... }
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET || "mysecretkey");
 
-    return res.redirect("/user/login"); // if no session/token
+    // Find user
+    const user = await User.findById(decoded.id);
+    if (!user) {
+      return res.redirect("/user/login");
+    }
+
+    req.user = user; // attach user to request
+    next();
+
   } catch (err) {
-    console.error("AuthMiddleware Error:", err);
+    console.error("Auth Error:", err);
     return res.redirect("/user/login");
   }
 };

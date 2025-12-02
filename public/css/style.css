@@ -48,6 +48,16 @@ nav ul li a.active {
   color: #0077b6;
 }
 
+.nav-profile-pic {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0077b6;
+  vertical-align: middle;
+}
+
+
 /* ----------------------------
     Chatbot Section
 ---------------------------- */
@@ -114,25 +124,28 @@ nav ul li a.active {
   padding: 12px;
   overflow-y: auto;
   background: #f7f7f7;
+  display: flex;
+  flex-direction: column; /* Stack messages vertically */
+  gap: 10px; /* Space between messages */
 }
 
 .chat-message {
+ max-width: 80%;
   padding: 8px 12px;
-  margin-bottom: 10px;
-  max-width: 80%;
   border-radius: 8px;
   font-size: 14px;
-  display: inline-block;
+  word-wrap: break-word;
 }
 
 .chat-user {
+  align-self: flex-end; /* Align to the right */
   background: #007bff;
   color: white;
-  margin-left: auto;
 }
 
 .chat-bot,
 .chat-admin {
+ align-self: flex-start; /* Align to the left */
   background: #e9ecef;
   color: #000;
 }
@@ -168,6 +181,8 @@ nav ul li a.active {
   text-align: center;
   padding: 80px 20px;
   background: url('/uploads/image1.jpg') center center / cover no-repeat;
+  background-blend-mode: multiply;
+  background-color: #927c65;
 }
 
 .hero h1 {
@@ -178,7 +193,7 @@ nav ul li a.active {
 .hero p {
   font-size: 1.1rem;
   margin-top: 10px;
-  color: #555;
+  color: #060606;
 }
 
 .hero-btn {

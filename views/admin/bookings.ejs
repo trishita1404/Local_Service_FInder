@@ -10,34 +10,42 @@
       background: #f4f4f4;
     }
 
+    /* Sidebar */
     .sidebar {
-      width: 220px;
-      background: #343a40;
+      width: 230px;
+      background: linear-gradient(180deg, #1e1e2f, #2b2b48);
       color: #fff;
       height: 100vh;
       position: fixed;
       left: 0;
       top: 0;
-      display: flex;
-      flex-direction: column;
+      padding: 20px 0;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.2);
     }
 
     .sidebar h2 {
       text-align: center;
-      margin: 20px 0;
-      font-size: 20px;
+      font-size: 24px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #00d9ff;
     }
 
     .sidebar a {
-      padding: 15px 20px;
-      color: #fff;
-      text-decoration: none;
       display: block;
-      transition: background 0.2s;
+      padding: 15px 25px;
+      color: #ddd;
+      font-size: 15px;
+      text-decoration: none;
+      border-left: 4px solid transparent;
+      transition: 0.3s;
     }
 
-    .sidebar a:hover, .sidebar a.active {
-      background: #007bff;
+    .sidebar a:hover,
+    .sidebar a.active {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border-left: 4px solid #00d9ff;
     }
 
     .main {
@@ -83,6 +91,12 @@
     .btn-cancel { background: #ffc107; color: #000; }
     .btn-cancel.disabled { background: #ccc; cursor: not-allowed; color: #666; }
     .btn-delete { background: #dc3545; }
+
+    footer {
+      text-align: center;
+      margin-top: 380px;
+      color: #777;
+    }
   </style>
 </head>
 <body>
@@ -149,7 +163,9 @@
       <% }) %>
     </tbody>
   </table>
-
+  <footer>
+      <p>&copy; <%= new Date().getFullYear() %> Local Service Finder | All rights reserved</p>
+    </footer>
 </div>
 
 </body>

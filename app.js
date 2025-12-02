@@ -1,4 +1,3 @@
-
 const express = require("express");
 const morgan = require("morgan");
 const helmet = require("helmet");
@@ -9,9 +8,10 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const http = require("http"); 
 
+
 const config = require("./app/config/config");
-// const seedServices = require("./app/config/serviceSeeder");
 const dbConnect = require("./app/config/dbConnect");
+
 
 // routers
 const userRoutes = require("./app/router/UserRoutes");
@@ -23,9 +23,13 @@ const adminBookingRoutes = require("./app/router/AdminBookingRoutes");
 const adminAuthRoutes = require("./app/router/AdminAuthRoutes");
 const ChatRoutes = require("./app/router/ChatRoutes");
 
+
 // admin seeder
 const createAdminIfNotExists = require("./app/config/adminSeed");
 
+//Swagger Import
+const swaggerUi = require("swagger-ui-express");
+const setupSwagger = require("./app/config/swagger");
 const app = express();
 
 
@@ -43,6 +47,15 @@ dbConnect()
 
 
 // EXPRESS SETTINGS
+
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https://res.cloudinary.com"],
+    },
+  })
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -82,7 +95,7 @@ app.use((req, res, next) => {
 });
 
 // security + logs
-app.use(helmet());
+// app.use(helmet());
 app.use(morgan("dev"));
 
 // rate limit
@@ -108,6 +121,9 @@ app.use('/admin/services', adminServiceRoutes);
 app.use("/admin/bookings", adminBookingRoutes);
 app.use("/admin", adminRoutes);
 app.use("/", ChatRoutes);
+//Swagger Route
+setupSwagger(app, "/api-docs");
+
 
 
 //  ERROR HANDLER

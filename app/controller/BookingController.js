@@ -1,3 +1,4 @@
+const User = require("../model/User");
 const Booking = require("../model/Booking");
 const Service = require("../model/Service");
 
@@ -45,17 +46,19 @@ class BookingController {
       if (!customerName || !scheduledDate || !scheduledTime || !paymentMethod || !totalAmount) {
         return res.status(400).send("All fields required");
       }
-
+      const id = req?.user?.id
+      console.log("id", id)
       const booking = await Booking.create({
+         userId:req.user.id,
         customerName,
         customerEmail,
         customerPhone,
         providerServiceId,
-        selectedServices,
         scheduledDate,
         scheduledTime,
         paymentMethod,
         totalAmount,
+        selectedServices, 
         status: "pending", // initially pending
       });
 
@@ -87,22 +90,31 @@ async confirmPayment(req, res) {
   try {
     const bookingId = req.params.id;
     const booking = await Booking.findById(bookingId);
+
     if (!booking) {
       req.flash("error_msg", "Booking not found");
       return res.redirect("/");
     }
 
+    // update status
     booking.status = "confirmed";
     await booking.save();
 
+    // Send email
+    const EmailHelper = require("../helper/EmailHelper");
+    const email = new EmailHelper();
+    await email.sendBookingConfirmation(booking.customerEmail, booking);
+
     req.flash("success_msg", "Your booking is confirmed!");
     res.redirect(`/booking/payment/success/${booking._id}`);
+
   } catch (err) {
     console.error(err);
     req.flash("error_msg", "Something went wrong. Please try again.");
     res.redirect("/");
   }
 }
+
 
 // Payment Success Page
 async paymentSuccess(req, res) {
@@ -127,30 +139,29 @@ async paymentSuccess(req, res) {
 // GET all bookings for the logged-in user
 async getUserBookings(req, res) {
   try {
-    const userEmail = req.user.email; // assuming authMiddleware sets req.user
+    const userEmail = req?.user?.email;
+    // const id = req.user.id
     const user = await User.findOne({ email: userEmail });
     if (!user) return res.redirect("/user/login");
 
-    const bookings = await Booking.find({ userId: user._id }).sort({ createdAt: -1 });
+    const bookings = await Booking.find({ userId: user._id })
+      .sort({ createdAt: -1 });
 
-    // Optional: populate service details for each booking
-    const bookingsWithDetails = await Promise.all(bookings.map(async (b) => {
-      const servicesDetails = [];
-      if (b.selectedServices && b.selectedServices.length > 0) {
-        for (let sid of b.selectedServices) {
-          const service = await Service.findById(sid);
-          if (service) servicesDetails.push({ name: service.name, image: service.image });
-        }
-      }
-      return { ...b.toObject(), servicesDetails };
-    }));
+      console.log("Booking", bookings)
 
-    res.render("users/myBookings", { bookings: bookingsWithDetails, user });
+    
+    res.render("users/myBookings", {
+      bookings: bookings,
+      user,
+    });
+
   } catch (err) {
     console.error(err);
     res.status(500).send("Server Error");
   }
 }
+
+
 }
 
 module.exports = new BookingController();

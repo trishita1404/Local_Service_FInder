@@ -3,186 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Registration</title>
+  <title>User Registration | Local Service Finder</title>
+
+  <link rel="stylesheet" href="/css/style.css">
 
   <style>
-:root {
-  --primary: #1b4b66;
-  --secondary: #3aafa9;
-  --bg: #f4f6f8; /* soft professional light background */
-  --white: #ffffff;
-  --error: #e63946;
-  --text-dark: #1e293b;
-  --text-light: #6b7280;
-  --shadow: rgba(0, 0, 0, 0.08);
-}
+    :root {
+      --primary: #1b4b66;
+      --secondary: #3aafa9;
+      --bg: #f4f6f8;
+      --white: #ffffff;
+      --error: #e63946;
+      --text-dark: #1e293b;
+      --text-light: #6b7280;
+      --shadow: rgba(0, 0, 0, 0.08);
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Inter", sans-serif;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", sans-serif; }
 
-body {
-  background-color: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-}
+    body { background-color: var(--bg); }
 
-.card {
-  background: var(--white);
-  padding: 3rem 2.5rem;
-  border-radius: 16px;
-  width: 420px;
-  box-shadow: 0 8px 20px var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+    .page-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 120px); /* adjust for navbar/footer */
+      padding: 20px;
+    }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-}
+    .card {
+      background: var(--white);
+      padding: 3rem 2.5rem;
+      border-radius: 16px;
+      width: 420px;
+      box-shadow: 0 8px 20px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
 
-h2 {
-  color: var(--primary);
-  font-weight: 700;
-  font-size: 1.9rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
+    h2 {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.9rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
 
-label {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-dark);
-}
+    form { display: flex; flex-direction: column; gap: 0.8rem; }
 
-input, textarea {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  border: 1px solid #d1d5db;
-  font-size: 1rem;
-  outline: none;
-  transition: border 0.3s ease, box-shadow 0.3s ease;
-  background-color: #f9fafb;
-  box-sizing: border-box;
-}
+    label { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); }
 
-input::placeholder, textarea::placeholder {
-  color: #9ca3af;
-}
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+      outline: none;
+      background-color: #f9fafb;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
 
-input:focus, textarea:focus {
-  border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(58, 175, 169, 0.2);
-  background-color: #ffffff;
-}
+    input::placeholder, textarea::placeholder { color: #9ca3af; }
 
-textarea {
-  resize: none;
-  min-height: 70px;
-}
+    input:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(58, 175, 169, 0.2);
+      background-color: #ffffff;
+    }
 
-button {
-  background-color: var(--secondary);
-  color: var(--white);
-  border: none;
-  padding: 0.9rem;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
+    textarea { resize: none; min-height: 70px; }
 
-button:hover {
-  background-color: #2b9a94;
-  transform: translateY(-1px);
-}
+    button {
+      background-color: var(--secondary);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
 
-.error {
-  color: var(--error);
-  background-color: #fdecea;
-  padding: 0.6rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  text-align: center;
-}
+    button:hover { background-color: #2b9a94; transform: translateY(-1px); }
 
-.link {
-  margin-top: 1.2rem;
-  font-size: 0.95rem;
-  color: var(--text-light);
-  text-align: center;
-}
+    .error {
+      color: var(--error);
+      background-color: #fdecea;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
 
-.link a {
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-}
+    .link {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      text-align: center;
+    }
 
-.link a:hover {
-  text-decoration: underline;
-  color: var(--secondary);
-}
-</style>
+    .link a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
 
+    .link a:hover {
+      text-decoration: underline;
+      color: var(--secondary);
+    }
+  </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Create Your Account</h2>
 
-    <% if (error) { %>
-      <div class="error"><%= error %></div>
-    <% } %>
+  <!-- ⭐ COMMON NAVBAR ⭐ -->
+  <%- include('../partials/navbar') %>
 
-    <form action="/user/register" method="POST">
-      <div>
+  <!-- Main Content -->
+  <div class="page-wrapper">
+    <div class="card">
+      <h2>Create Your Account</h2>
+
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+
+      <form action="/user/register" method="POST">
         <label for="name">Full Name</label>
         <input type="text" id="name" name="name" placeholder="Enter your full name" required />
-      </div>
 
-      <div>
         <label for="email">Email Address</label>
         <input type="email" id="email" name="email" placeholder="Enter your email" required />
-      </div>
 
-      <div>
         <label for="contact">Contact Number</label>
         <input type="text" id="contact" name="contact" placeholder="10-digit mobile number" required />
-      </div>
 
-      <div>
         <label for="address">Address</label>
         <textarea id="address" name="address" placeholder="Your complete address" required></textarea>
-      </div>
 
-      <div>
         <label for="password">Password</label>
         <input type="password" id="password" name="password" placeholder="Create a password" required />
+
+        <button type="submit">Register Account</button>
+      </form>
+
+      <div class="link">
+        Already have an account? <a href="/user/login">Login Here</a>
       </div>
-
-      <button type="submit">Register Account</button>
-    </form>
-
-    <div class="link">
-      Already have an Account ? <a href="/user/login">Login Here</a>
     </div>
   </div>
+
+  <!-- ⭐ COMMON FOOTER ⭐ -->
+  <%- include('../partials/footer') %>
+
 </body>
 </html>
-
-
-

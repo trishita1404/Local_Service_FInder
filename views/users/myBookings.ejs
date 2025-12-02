@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #f4f7fc;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: #1e1e2f;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00bfff;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #00bfff;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            color: #00bfff;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .pending { background: #ff9800; }
+        .confirmed { background: #2196f3; }
+        .paid { background: #4caf50; }
+        .cancelled { background: #f44336; }
+
+        .payment-box {
+            background: #eef8ff;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>LSF User</h2>
+        <a href="/user/dashboard?email=<%= user.email %>">📈 Dashboard</a>
+        <a href="/user/edit-profile?email=<%= user.email %>">👤 Edit Profile</a>
+        <a href="/booking/my-bookings">📦 My Bookings</a>
+        <a href="/"> 🏠 Home Page</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <h2>My Bookings</h2>
+
+        <% if (bookings.length === 0) { %>
+            <p>No bookings found.</p>
+        <% } %>
+
+        <% bookings.forEach(b => { %>
+            <div class="booking-card">
+
+                <!-- SERVICE NAME -->
+                <h3>
+                    <% if (b.selectedServices && b.selectedServices.length > 0) { %>
+                        <%= b.selectedServices.map(s => s.name).join(", ") %>
+                    <% } else { %>
+                        Service
+                    <% } %>
+                </h3>
+
+                <p><strong>Date:</strong> <%= b.scheduledDate %> @ <%= b.scheduledTime %></p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status <%= b.status %>"><%= b.status %></span>
+                </p>
+
+                <!-- SELECTED SERVICE LIST -->
+                <!-- <% if (b.selectedServices && b.selectedServices.length > 0) { %>
+                    <p><strong>Selected Services:</strong></p>
+                    <ul>
+                        <% b.selectedServices.forEach(s => { %>
+                            <li><%= s.name %></li>
+                        <% }) %>
+                    </ul>
+                <% } %> -->
+
+                <!-- PAYMENT INFO -->
+                <div class="payment-box ">
+                    <p><strong>Payment Method:</strong> <%= b.paymentMethod.toUpperCase() %></p>
+
+                    <% if (b.paymentId) { %>
+                        <p><strong>Payment Status:</strong> Paid ✔</p>
+                        <p><strong>Payment ID:</strong> <%= b.paymentId %></p>
+                    <% } else { %>
+                        <p><strong>Payment Status:</strong> Paid</p>
+                    <% } %>
+                </div>
+
+            </div>
+        <% }) %>
+    </div>
+
+</body>
+</html>

@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | SERVPRO</title>
   <link rel="stylesheet" href="/css/style.css">
+  <!-- Content Security Policy (CSP) Update for Cloudinary -->
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' https://res.cloudinary.com;">
+
 </head>
 <body>
 
@@ -27,7 +30,7 @@
     <div class="container services-container">
       <% services.forEach(service => { %>
         <div class="service-card">
-          <img src="<%= service.image || '/default-service.png' %>" alt="<%= service.name %>">
+           <img src="<%= service?.image ? service.image.replace('http://', 'https://') : '/default-service.png' %>" alt="<%= service.name %>">
           <h3><%= service.name %></h3>
           <p><%= service.description %></p>
 

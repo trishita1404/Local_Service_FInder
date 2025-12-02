@@ -1,46 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+<!-- DATATABLES CDN -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+
   <style>
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f4f6f9;
       display: flex;
+      min-height: 100vh;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 220px;
-      background: #343a40;
+      width: 230px;
+      background: linear-gradient(180deg, #1e1e2f, #2b2b48);
       color: #fff;
       height: 100vh;
       position: fixed;
-      top: 0;
       left: 0;
-      display: flex;
-      flex-direction: column;
+      top: 0;
+      padding: 20px 0;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.2);
     }
 
     .sidebar h2 {
       text-align: center;
-      margin: 20px 0;
-      font-size: 20px;
+      font-size: 24px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #00d9ff;
     }
 
     .sidebar a {
-      padding: 15px 20px;
-      text-decoration: none;
-      color: #fff;
       display: block;
-      transition: background 0.2s;
+      padding: 15px 25px;
+      color: #ddd;
+      font-size: 15px;
+      text-decoration: none;
+      border-left: 4px solid transparent;
+      transition: 0.3s;
     }
 
-    .sidebar a:hover, .sidebar a.active {
-      background: #007bff;
+    .sidebar a:hover,
+    .sidebar a.active {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border-left: 4px solid #00d9ff;
     }
 
     /* Main content */
@@ -52,17 +69,18 @@
 
     h1 {
       margin-bottom: 20px;
+      color: #333;
     }
 
     /* Dashboard cards */
-    .dashboard-cards {
+    .dashboard-cards, .mini-stats {
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
       margin-bottom: 30px;
     }
 
-    .card {
+    .card, .stat-card {
       background: #fff;
       padding: 20px;
       flex: 1;
@@ -73,33 +91,72 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .card:hover {
+    .card:hover, .stat-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 6px 15px rgba(0,0,0,0.15);
     }
 
-    .card h3 {
+    .card h3, .stat-card h3 {
       margin: 0;
       font-size: 16px;
       color: #555;
     }
 
-    .card p {
+    .card p, .stat-card p {
       font-size: 24px;
       font-weight: bold;
       margin-top: 10px;
       color: #333;
     }
 
-    /* Pie chart container */
-    .chart-container {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      max-width: 600px;
-      margin: 0 auto;
+    /* Progress bar */
+    .progress-container {
+      background: #e0e0e0;
+      border-radius: 25px;
+      margin-top: 10px;
+      overflow: hidden;
+      height: 12px;
     }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #28a745;
+      border-radius: 25px;
+      transition: width 1s ease-in-out;
+    }
+
+    /* Recent bookings table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #007bff;
+      color: #fff;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 300px;
+      color: #777;
+    }
+
   </style>
 </head>
 <body>
@@ -117,59 +174,59 @@
 
   <!-- Main content -->
   <div class="main-content">
-    <h1>Dashboard</h1>
+    <h1>Welcome to SERVPRO </h1>
 
-    <!-- Cards -->
+    <!-- Total counts cards -->
     <div class="dashboard-cards">
-      <div class="card" style="border-top: 5px solid #007bff;">
+      <div class="card">
         <h3>Total Users</h3>
-        <p><%= users.length %></p>
+        <p><%= usersCount %></p>
+        <div class="progress-container">
+          <div class="progress-bar" style="width: <%= usersCount %>%; background-color: #007bff;"></div>
+        </div>
       </div>
-      <div class="card" style="border-top: 5px solid #28a745;">
+      <div class="card">
         <h3>Total Services</h3>
-        <p><%= services.length %></p>
+        <p><%= servicesCount %></p>
+        <div class="progress-container">
+          <div class="progress-bar" style="width: <%= servicesCount %>%; background-color: #28a745;"></div>
+        </div>
       </div>
-      <div class="card" style="border-top: 5px solid #ffc107;">
+      <div class="card">
         <h3>Total Bookings</h3>
-        <p><%= bookings.length %></p>
+        <p><%= bookingsCount %></p>
+        <div class="progress-container">
+          <div class="progress-bar" style="width: <%= bookingsCount %>%; background-color: #ffc107;"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Pie Chart -->
-    <div class="chart-container">
-      <canvas id="dashboardChart" width="400" height="400"></canvas>
+    <!-- Mini stats cards -->
+    <div class="mini-stats">
+      <div class="stat-card">
+        <h3>New Users Today</h3>
+        <p><%= users.filter(u => new Date(u.createdAt).toDateString() === new Date().toDateString()).length %></p>
+      </div>
+      <div class="stat-card">
+        <h3>Pending Bookings</h3>
+        <p><%= bookings.filter(b => b.status === 'pending').length %></p>
+      </div>
+      <div class="stat-card">
+        <h3>Cancelled Bookings</h3>
+        <p><%= bookings.filter(b => b.status === 'cancelled').length %></p>
+      </div>
     </div>
+
+    
+    <footer>
+      <p>&copy; <%= new Date().getFullYear() %> Local Service Finder | All rights reserved</p>
+    </footer>
+
   </div>
 
-  <script>
-    const ctx = document.getElementById('dashboardChart').getContext('2d');
-    new Chart(ctx, {
-      type: 'pie',
-      data: {
-        labels: ['Users', 'Services', 'Bookings'],
-        datasets: [{
-          label: 'Count',
-          data: [<%= users.length %>, <%= services.length %>, <%= bookings.length %>],
-          backgroundColor: ['#007bff', '#28a745', '#ffc107'],
-          borderColor: '#fff',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: {
-            position: 'bottom'
-          },
-          title: {
-            display: true,
-            text: 'Platform Data Overview'
-          }
-        }
-      }
-    });
-  </script>
+
 
 </body>
 </html>
+
 

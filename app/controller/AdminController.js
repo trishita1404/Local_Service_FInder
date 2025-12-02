@@ -11,12 +11,20 @@ class AdminController {
       const bookings = await Booking.find();
       const adminName = req.session.admin.email;
 
+      // Pass counts explicitly
+    const usersCount = users.length;
+    const servicesCount = services.length;
+    const bookingsCount = bookings.length;
+
       res.render("admin/dashboard", {
-        users,
-        services,
-        bookings,
-        active: "dashboard",
-        adminName,
+      users,
+      services,
+      bookings,
+      usersCount,
+      servicesCount,
+      bookingsCount,
+      active: "dashboard",
+      adminName,
       });
     } catch (err) {
       console.error("Dashboard error:", err.message);

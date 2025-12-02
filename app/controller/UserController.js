@@ -1,5 +1,7 @@
 //Implements: Requirement #2(Email verification), #9 (validation), #14 (Error Handling)
 const User = require("../model/User");
+const Booking = require("../model/Booking");
+const Service = require("../model/Service");
 const UserValidation = require("../middleware/userValidation");
 const EmailHelper = require("../helper/EmailHelper");
 const JwtHelper = require("../helper/JwtHelper");
@@ -92,69 +94,79 @@ class UserController {
 
   // LOGIN USER
   static async loginUser(req, res) {
-    try {
-      const { error } = UserValidation.login(req.body);
-      if (error) {
-        return res.status(400).render("users/login", {
-          error: error.details.map((d) => d.message).join(", "),
-        });
-      }
-
-      const { email, password } = req.body;
-      const user = await User.findOne({ email });
-      if (!user) {
-        return res.status(404).render("users/login", { error: "User not found!" });
-      }
-
-      if (!user.isVerified) {
-        return res.status(401).render("users/login", { error: "Email not verified!" });
-      }
-
-      const isMatch = await bcrypt.compare(password, user.password);
-      if (!isMatch) {
-        return res.status(400).render("users/login", { error: "Invalid credentials!" });
-      }
-
-      const accessToken = JwtHelper.generateAccessToken(user);
-      const refreshToken = JwtHelper.generateRefreshToken(user);
-
-      user.refreshToken = refreshToken;
-      await user.save();
-
-      res.cookie("accessToken", accessToken, {
-        httpOnly: true,
-        secure: false,
-        maxAge: 15 * 60 * 1000,
+  try {
+    const { error } = UserValidation.login(req.body);
+    if (error) {
+      return res.status(400).render("users/login", {
+        error: error.details.map((d) => d.message).join(", "),
       });
-      res.cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: false,
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
-
-      res.redirect(`/user/dashboard?email=${encodeURIComponent(user.email)}`);
-    } catch (err) {
-      console.error("Login error details:", err);
-      res.status(500).render("users/login", { error: err.message || "Internal Server Error" });
     }
-  }
 
-  //  DASHBOARD
-  static async renderDashboard(req, res) {
-    try {
-      const { email } = req.query;
-      const user = await User.findOne({ email });
-
-      if (!user) {
-        return res.status(404).render("users/login", { error: "User not found!" });
-      }
-
-      res.render("users/dashboard", { user });
-    } catch (err) {
-      console.error("Dashboard error:", err.message);
-      res.status(500).render("users/login", { error: "Something went wrong!" });
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(404).render("users/login", { error: "User not found!" });
     }
+
+    if (!user.isVerified) {
+      return res.status(401).render("users/login", { error: "Email not verified!" });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).render("users/login", { error: "Invalid credentials!" });
+    }
+
+    // Store user in session for navbar visibility
+    req.session.user = {
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      profileImage: user.profileImage || null,
+    };
+
+    // Optionally, set your JWT cookies if you need them
+    const accessToken = JwtHelper.generateAccessToken(user);
+    const refreshToken = JwtHelper.generateRefreshToken(user);
+    user.refreshToken = refreshToken;
+    await user.save();
+
+    res.cookie("accessToken", accessToken, { httpOnly: true, secure: false, maxAge: 15 * 60 * 1000 });
+    res.cookie("refreshToken", refreshToken, { httpOnly: true, secure: false, maxAge: 7 * 24 * 60 * 60 * 1000 });
+
+    res.redirect("/"); // after login this is redirect to the home page and showing my bookings
+  } catch (err) {
+    console.error("Login error details:", err);
+    res.status(500).render("users/login", { error: err.message || "Internal Server Error" });
   }
+}
+
+
+  // DASHBOARD (Unified Profile Page)
+static async renderDashboard(req, res) {
+  try {
+    const userSession = req.session.user;
+    if (!userSession) {
+      return res.redirect("/user/login");
+    }
+
+    // Fetch latest user data from DB
+    const user = await User.findById(userSession._id);
+    if (!user) {
+      req.session.destroy();
+      return res.redirect("/user/login");
+    }
+
+    // Fetch user's bookings
+    const bookings = await Booking.find({ userId: user._id }).sort({ createdAt: -1 });
+
+    // ✅ Render dashboard.ejs instead of profile.ejs
+    return res.render("users/dashboard", { user, bookings });
+  } catch (err) {
+    console.error("Dashboard error:", err);
+    return res.status(500).render("users/login", { error: "Something went wrong!" });
+  }
+}
 
   //  RENDER EDIT PROFILE PAGE
   static async renderEditProfile(req, res) {
@@ -235,6 +247,7 @@ static async updateProfile(req, res) {
     });
   }
 }
+
 }
 
 module.exports = UserController; 

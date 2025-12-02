@@ -1,10 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= service.name %> | SERVPRO</title>
+
+  <!-- COMMON CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- CLOUDINARY CSP -->
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' https://res.cloudinary.com;">
 
   <style>
     body {
@@ -97,6 +102,9 @@
 </head>
 <body>
 
+  <!--  COMMON NAVBAR  -->
+  <%- include('../partials/navbar', { page: 'serviceDetails' }) %>
+
   <div class="container">
 
     <div class="title">
@@ -121,15 +129,9 @@
 
             <div class="price">₹ <%= sub.price %></div>
 
-             <form action="/booking/create" method="POST">
-    <input type="hidden" name="providerServiceId" value="<%= service._id %>">
-    <input type="hidden" name="selectedServices" value="<%= sub.titel %>">
-    <input type="hidden" name="totalAmount" value="<%= sub.price %>">
-   <a href="/booking/form/<%= service._id %>/<%= sub._id %>" class="book-btn">
-  Book Now
-</a>
-</form>
-
+            <a href="/booking/form/<%= service._id %>/<%= sub._id %>" class="book-btn">
+              Book Now
+            </a>
           </div>
 
         <% }) %>
@@ -143,8 +145,14 @@
 
   </div>
 
+  <!--  COMMON FOOTER  -->
+  <%- include('../partials/footer') %>
+
+  <!--  CHATBOT COMPONENT  -->
+  <%- include('../partials/chatbot') %>
+
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="/js/bookingModal.js"></script>
+  <script src="/js/bookingModal.js"></script>
 
 </body>
 </html>
